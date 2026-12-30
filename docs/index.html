@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAST Driver Monitor</title>
+<style>
+  :root { --bg:#0b0d10; --panel:#11151a; --line:#243039; --gold:#d4a437;
+          --cyan:#6fd3ff; --grey:#8b949e; --text:#e6edf3; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:16px/1.6 system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { font-size: 2rem; margin: 0 0 .2rem; letter-spacing: -.01em; }
+  .sub { color: var(--gold); font-size: .95rem; margin: 0 0 2rem; }
+  h2 { font-size: 1.05rem; margin: 2.6rem 0 .8rem; padding-bottom: .4rem;
+       border-bottom: 1px solid var(--line); font-weight: 600; }
+  p { margin: 0 0 1rem; }
+  .chips { display:flex; gap:10px; flex-wrap:wrap; margin: 1.6rem 0 .6rem; }
+  .chip { border:1px solid var(--gold); color:var(--gold); border-radius:999px;
+          padding:.35rem .9rem; font-size:.85rem; font-variant-numeric: tabular-nums; }
+  .note { color: var(--grey); font-size:.82rem; }
+  figure { margin: 1.6rem 0 0; }
+  img { width:100%; display:block; border:1px solid var(--line); border-radius:8px; }
+  figcaption { color: var(--grey); font-size: .8rem; margin-top: .6rem; }
+  table { width:100%; border-collapse: collapse; font-size:.9rem; }
+  th, td { text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--line); }
+  th { color: var(--grey); font-weight:500; }
+  td.num { font-variant-numeric: tabular-nums; color: var(--cyan); }
+  code { background: var(--panel); border:1px solid var(--line); border-radius:4px;
+         padding:.1rem .35rem; font-size:.85em; }
+  a { color: var(--cyan); }
+  ul { padding-left: 1.1rem; }
+  footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--line);
+           color:var(--grey); font-size:.8rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>FAST Driver Monitor</h1>
+  <p class="sub">Real-time driver monitoring with a webcam</p>
+
+  <p>Drowsiness from eye closure, fatigue from yawning, distraction from head turn and phone
+     use from object detection, with an audible or webhook alert when any of them fires.
+     MediaPipe FaceMesh supplies the facial landmarks; the rules run on the eye aspect ratio,
+     the mouth aspect ratio and a head-yaw estimate.</p>
+
+  <div class="chips">
+    <span class="chip">94% sensitivity</span>
+    <span class="chip">92% specificity</span>
+    <span class="chip">640 ms average alert latency</span>
+  </div>
+  <p class="note">Drowsiness-detection figures reported for my 2026 graduation project at
+     Pharos University in Alexandria. They are the project's own measurements; the code in
+     this repository does not reproduce or validate them.</p>
+
+  <h2>A frame from the simulator</h2>
+  <figure>
+    <img src="sample-frame.png" alt="A dark frame with cyan landmark points at the eyes, mouth and nose, inside a dashed gold detection box, captioned simulated frame, eyes closed, EAR 0.05">
+    <figcaption>Produced by this repository's own simulator: the FaceMesh landmark indices the
+      code actually reads, with the eyes closed and EAR at 0.05. It is a synthetic frame, not a
+      photograph of a driver, and it is the only kind of image this project publishes.</figcaption>
+  </figure>
+
+  <h2>What the code does when it runs</h2>
+  <p>The scripted 80-second drive below runs with no camera at all: the simulator generates
+     landmark sets, the same geometry code computes EAR, MAR and yaw, and the same decision
+     engine raises alerts. This is the output of the run that ships with the repository.</p>
+
+  <table>
+    <thead><tr><th>Signal</th><th>Rule</th><th>Fired at</th></tr></thead>
+    <tbody>
+      <tr><td>Drowsiness</td><td>EAR &lt; 0.18 held 10 s</td><td class="num">t = 15.0 s</td></tr>
+      <tr><td>Yawning</td><td>MAR &gt; 0.6, two yawns in 60 s</td><td class="num">t = 22.5 s</td></tr>
+      <tr><td>Phone use</td><td>phone visible 2 s</td><td class="num">t = 29.0 s</td></tr>
+      <tr><td>Distraction</td><td>head yaw 30&deg; held 3 s</td><td class="num">t = 39.0 s</td></tr>
+      <tr><td>No face</td><td>face absent 30 s</td><td class="num">t = 74.0 s</td></tr>
+    </tbody>
+  </table>
+  <p class="note" style="margin-top:.8rem">2,400 frames, 79.97 s of simulated video, six alerts
+     in total. The eyes close at t = 5 s, so the drowsiness alert lands one ten-second window
+     later plus a single frame.</p>
+
+  <h2>What this page does not claim</h2>
+  <ul>
+    <li>No accuracy figure for this code. The simulation exercises the rules; it is not a
+        validation set.</li>
+    <li>The webcam path (OpenCV + MediaPipe + YOLOv8) is implemented but was never executed in
+        the environment this repository was built in, which had no camera.</li>
+    <li>The yaw estimate is a proxy from nose position, not a solved head pose.</li>
+    <li>Nothing here is a medical or safety-certified device.</li>
+  </ul>
+
+  <h2>Code</h2>
+  <p><a href="https://github.com/sally-farrag/fast-driver-monitor">github.com/sally-farrag/fast-driver-monitor</a>
+     &middot; <code>python main.py --simulate</code> runs the demo above on your machine.</p>
+
+  <footer>MIT licensed. Built from the repository's own simulator output, nothing else.</footer>
+</main>
+</body>
+</html>

@@ -4,6 +4,10 @@ Real-time driver monitoring with a webcam: drowsiness from eye closure,
 fatigue from yawning, distraction from head turn, phone use from object
 detection, and an audible or webhook alert when any of them fires.
 
+**What it does not handle:** sunglasses or a hand over the face, where FaceMesh loses the
+eyes entirely; night driving below the camera's exposure limit; and more than one face in
+frame, because the detector is configured for a single driver.
+
 ## What actually runs
 
 | Mode | Command | Verified |

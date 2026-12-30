@@ -1,0 +1,70 @@
+{
+  "frames": 2400,
+  "duration_seconds": 79.97,
+  "alerts": [
+    {
+      "kind": "drowsy",
+      "ts": 15.0,
+      "message": "Eyes closed for 10.0 s - drowsiness detected.",
+      "metrics": {
+        "ear": 0.05,
+        "closed_seconds": 10.0
+      }
+    },
+    {
+      "kind": "yawn",
+      "ts": 22.5,
+      "message": "2 yawns in 60 s - fatigue signs.",
+      "metrics": {
+        "yawns": 2,
+        "mar": 0.75
+      }
+    },
+    {
+      "kind": "phone",
+      "ts": 29.0,
+      "message": "Phone visible for 2.0 s - distracted driving.",
+      "metrics": {
+        "seconds": 2.0
+      }
+    },
+    {
+      "kind": "phone",
+      "ts": 31.0,
+      "message": "Phone visible for 2.0 s - distracted driving.",
+      "metrics": {
+        "seconds": 2.0
+      }
+    },
+    {
+      "kind": "distracted",
+      "ts": 39.0,
+      "message": "Head turned 3.0 s - eyes off the road.",
+      "metrics": {
+        "yaw_degrees": 45.0,
+        "seconds": 3.0
+      }
+    },
+    {
+      "kind": "no_face",
+      "ts": 74.0,
+      "message": "No driver face detected for 30 s - check the driver.",
+      "metrics": {
+        "absent_seconds": 30.0
+      }
+    }
+  ],
+  "first_alert_by_kind": {
+    "drowsy": 15.0,
+    "yawn": 22.5,
+    "phone": 29.0,
+    "distracted": 39.0,
+    "no_face": 74.0
+  },
+  "dispatch_latency_ms": {
+    "count": 6,
+    "mean": 0.002,
+    "max": 0.005
+  },
+  "stop_reason": "source exhausted"
+}

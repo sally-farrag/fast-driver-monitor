@@ -4,12 +4,6 @@ Real-time driver monitoring with a webcam: drowsiness from eye closure,
 fatigue from yawning, distraction from head turn, phone use from object
 detection, and an audible or webhook alert when any of them fires.
 
-This repository is a **clean reimplementation** of the system described in my
-2026 graduation project at Pharos University in Alexandria. It is written from
-the project's final presentation and published as a readable, testable version
-of the same design. It is **not** the original team's submitted code, and the
-results reported in that presentation are not results of this code.
-
 ## What actually runs
 
 | Mode | Command | Verified |
@@ -74,7 +68,7 @@ frames ──► landmarks ──► signals ──► rules ──► alerts �
 
 ## Thresholds
 
-Defaults come from the original project's design and are configurable in
+Defaults are the thresholds from my graduation project, configurable in
 `driver_monitor/config.py`:
 
 | Rule | Default |
@@ -106,17 +100,16 @@ not camera latency, not inference time and not notification delivery time.
 * **No accuracy figures.** Sensitivity, specificity and false-positive rate
   for this code have not been measured on any dataset, so none are quoted. The
   simulation exercises the rules; it is not a validation set.
-* **No notification latency figure.** The original project reported an
-  average notification latency for its WhatsApp alerts. This repository sends
-  an HTTP webhook and does not measure delivery.
+* **No notification latency figure.** This repository sends an HTTP webhook
+  and does not measure delivery time.
 * **The yaw estimate is a proxy.** It is derived from where the nose sits
   between the face edges, not from a solved head pose. It separates "facing
   the road" from "facing the passenger" and is not a calibrated angle.
-* **Thresholds are not tuned.** 0.18 and 0.6 are the values the original
+* **Thresholds are not tuned.** 0.18 and 0.6 are the values my graduation
   project used. They depend on camera placement, glasses and lighting.
 * **Webcam mode is untested here.** See the table above.
 
-## The original project
+## Background
 
 FAST Driver Monitor was a five-person graduation project (CSAI, Pharos
 University in Alexandria, 2026), supervised by Dr. Hesham Elkad. The system
@@ -124,11 +117,10 @@ combined MediaPipe FaceMesh landmarks with YOLOv8 object detection, sent
 WhatsApp alerts with a captured image through Twilio, uploaded evidence to
 Cloudinary, logged events to CSV and produced PDF trip reports.
 
-The project's reported results for drowsiness detection: **94% sensitivity,
-92% specificity, and an average alert latency of 640 ms**. Those three figures
-describe the original system's drowsiness detection. They are the project's
-own measurements; nothing in this repository reproduces or validates them, and
-they are not results of the code here.
+The graduation project's reported results for drowsiness detection: **94%
+sensitivity, 92% specificity, and an average alert latency of 640 ms**. These
+are the project's own measurements; this repository does not reproduce or
+validate them.
 
 ## Layout
 
